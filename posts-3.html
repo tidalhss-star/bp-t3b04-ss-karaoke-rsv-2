@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>글 목록 (3/3) · t3b04-ss-karaoke-rsv-2</title>
+  <meta name="description" content="t3b04-ss-karaoke-rsv-2에 올라온 글 목록입니다.">
+  <link rel="canonical" href="https://sangsu-song-room.link-hub.org/posts-3.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <style>
+ :root {
+ --bg-color: #06050a;
+ --mesh-color: rgba(109, 40, 217, 0.12);
+ --neon-violet: #8b5cf6;
+ --neon-emerald: #10b981;
+ --text-color: #cbd5e1;
+ --title-color: #ffffff;
+ --card-bg: #0f0d19;
+ --border-color: #2b1845;
+ }
+ body {
+ background-color: var(--bg-color);
+ background-image: 
+ radial-gradient(var(--mesh-color) 20%, transparent 20%),
+ radial-gradient(var(--mesh-color) 20%, transparent 20%);
+ background-size: 30px 30px;
+ background-position: 0 0, 15px 15px;
+ color: var(--text-color);
+ font-family: 'Outfit', 'Inter', 'Segoe UI', sans-serif;
+ margin: 0;
+ padding: 0;
+ line-height: 1.8;
+ }
+ header {
+ border-bottom: 3px solid var(--neon-violet);
+ padding: 50px 20px;
+ text-align: center;
+ background: linear-gradient(180deg, #020204 0%, #0f0d19 100%);
+ box-shadow: 0 5px 25px rgba(139, 92, 246, 0.25);
+ position: relative;
+ }
+ header::after {
+ content: '';
+ position: absolute;
+ bottom: 0;
+ left: 0;
+ right: 0;
+ height: 2px;
+ background: linear-gradient(90deg, transparent, var(--neon-emerald), var(--neon-violet), transparent);
+ }
+ header h1 {
+ color: var(--title-color);
+ font-size: 2.8rem;
+ margin: 0;
+ text-shadow: 0 0 15px var(--neon-violet), 0 0 30px rgba(16, 185, 129, 0.4);
+ letter-spacing: 2px;
+ font-weight: 900;
+ text-transform: uppercase;
+ }
+ header p {
+ font-size: 1.1rem;
+ color: #c084fc;
+ margin: 15px 0 0 0;
+ letter-spacing: 4px;
+ font-weight: 600;
+ }
+ .container {
+ max-width: 950px;
+ margin: 40px auto;
+ padding: 0 20px;
+ }
+ .intro-box {
+ background-color: rgba(15, 13, 25, 0.95);
+ border: 2px solid var(--border-color);
+ border-radius: 8px;
+ padding: 30px;
+ margin-bottom: 40px;
+ box-shadow: 0 0 20px rgba(139, 92, 246, 0.15);
+ backdrop-filter: blur(10px);
+ }
+ .intro-box h2 {
+ color: var(--title-color);
+ margin-top: 0;
+ font-size: 1.7rem;
+ text-shadow: 0 0 8px var(--neon-violet);
+ border-bottom: 1px solid var(--border-color);
+ padding-bottom: 15px;
+ font-weight: 800;
+ }
+ .intro-box p {
+ color: var(--text-color);
+ }
+ .spec-table {
+ width: 100%;
+ border-collapse: collapse;
+ margin: 30px 0;
+ background-color: #050408;
+ }
+ .spec-table th, .spec-table td {
+ border: 1px solid var(--border-color);
+ padding: 14px;
+ text-align: left;
+ }
+ .spec-table th {
+ background-color: rgba(139, 92, 246, 0.2);
+ color: #34d399;
+ font-weight: 800;
+ }
+ .spec-table td {
+ color: #fff;
+ }
+ .post-list {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 25px;
+ margin-bottom: 40px;
+ }
+ @media(max-width: 768px) {
+ .post-list {
+ grid-template-columns: 1fr;
+ }
+ }
+ .post-card {
+ background-color: rgba(15, 13, 25, 0.98);
+ border: 1px solid var(--border-color);
+ border-radius: 8px;
+ padding: 25px;
+ transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+ position: relative;
+ overflow: hidden;
+ }
+ .post-card::before {
+ content: '';
+ position: absolute;
+ top: 0;
+ left: 0;
+ width: 3px;
+ height: 100%;
+ background: var(--neon-violet);
+ transform: scaleY(0);
+ transition: transform 0.3s ease;
+ }
+ .post-card:hover::before {
+ transform: scaleY(1);
+ }
+ .post-card:hover {
+ border-color: var(--neon-violet);
+ transform: translateY(-5px);
+ box-shadow: 0 10px 25px rgba(139, 92, 246, 0.2);
+ }
+ .post-card h3 {
+ margin-top: 0;
+ color: #fff;
+ font-size: 1.25rem;
+ }
+ .post-card h3 a {
+ color: #fff;
+ text-decoration: none;
+ transition: color 0.3s;
+ }
+ .post-card h3 a:hover {
+ color: var(--neon-violet);
+ text-shadow: 0 0 5px var(--neon-violet);
+ }
+ .post-card p {
+ font-size: 0.95rem;
+ color: #94a3b8;
+ }
+ .story-section {
+ background-color: rgba(15, 13, 25, 0.98);
+ border-left: 6px solid var(--neon-violet);
+ padding: 30px;
+ margin-bottom: 40px;
+ border-radius: 0 8px 8px 0;
+ border: 1px solid var(--border-color);
+ border-left: 6px solid var(--neon-violet);
+ box-shadow: 0 0 25px rgba(139, 92, 246, 0.1);
+ }
+ .story-section h2 {
+ color: #fff;
+ margin-top: 0;
+ font-size: 1.6rem;
+ text-shadow: 0 0 10px var(--neon-emerald);
+ font-weight: 800;
+ }
+ .story-section p {
+ color: var(--text-color);
+ }
+ .review-section {
+ margin-bottom: 40px;
+ }
+ .review-section h2 {
+ color: var(--neon-violet);
+ text-shadow: 0 0 8px var(--neon-violet);
+ border-bottom: 1px solid var(--border-color);
+ padding-bottom: 15px;
+ font-weight: 800;
+ }
+ .review-card {
+ background-color: rgba(15, 13, 25, 0.9);
+ border-radius: 6px;
+ padding: 25px;
+ margin-bottom: 20px;
+ border: 1px solid var(--border-color);
+ border-left: 4px solid var(--neon-emerald);
+ transition: all 0.3s;
+ }
+ .review-card:hover {
+ border-color: var(--neon-violet);
+ box-shadow: 0 5px 15px rgba(16, 185, 129, 0.1);
+ }
+ .review-card .meta {
+ font-size: 0.9rem;
+ color: #d8b4fe;
+ margin-bottom: 12px;
+ font-weight: 800;
+ letter-spacing: 1px;
+ }
+ .review-card p {
+ margin: 0;
+ color: #f1f5f9;
+ font-style: italic;
+ }
+ .cta-section {
+ background: linear-gradient(135deg, #0f0d19 0%, #8b5cf6 150%);
+ border-radius: 8px;
+ padding: 45px;
+ text-align: center;
+ box-shadow: 0 0 35px rgba(139, 92, 246, 0.25);
+ border: 2px solid var(--neon-violet);
+ position: relative;
+ overflow: hidden;
+ }
+ .cta-section h2 {
+ margin-top: 0;
+ color: #fff;
+ font-size: 2.2rem;
+ text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+ font-weight: 900;
+ }
+ .cta-section p {
+ color: #f1f5f9;
+ font-size: 1.15rem;
+ text-shadow: 0 1px 5px rgba(0,0,0,0.5);
+ }
+ .btn-call {
+ display: inline-block;
+ background-color: var(--bg-color);
+ color: var(--neon-violet);
+ border: 2px solid var(--neon-violet);
+ padding: 18px 40px;
+ font-size: 1.4rem;
+ font-weight: 900;
+ text-decoration: none;
+ border-radius: 6px;
+ margin-top: 25px;
+ transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+ box-shadow: 0 0 15px rgba(139, 92, 246, 0.4);
+ letter-spacing: 1px;
+ }
+ .btn-call:hover {
+ background-color: var(--neon-violet);
+ color: #fff;
+ box-shadow: 0 0 30px var(--neon-violet);
+ transform: scale(1.05);
+ }
+ footer {
+ text-align: center;
+ padding: 50px 20px;
+ border-top: 1px solid var(--border-color);
+ color: #64748b;
+ font-size: 0.9rem;
+ background-color: #030205;
+ }
+ </style>
+  <meta property="og:title" content="글 목록 (3/3) · t3b04-ss-karaoke-rsv-2">
+  <meta property="og:description" content="t3b04-ss-karaoke-rsv-2에 올라온 글 목록입니다.">
+  <meta property="og:url" content="https://sangsu-song-room.link-hub.org/posts-3.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+</head>
+<body>
+  <div class="container">
+    <header>
+ <h1>VIOLET_SS_KARAOKE_LOGGER</h1>
+ <p>Cyber Violet Mesh & Verified Real Price Console</p>
+</header>
+    <main>
+      <h1>글 목록</h1>
+      <p>전체 43개 · 3/3 페이지</p>
+      <ul class="post-list">
+      <li class="post-item">
+        <a class="post-item__link" href="posts/qa-001-jhubpm.html">상수 가라오케 예약</a>
+        <p class="post-item__summary">상수 지역에서 가라오케를 이용하고자 할 때 가장 먼저 확인해야 할 사항은 영업 시간과 예약 가능 여부이며, 각 업소마다 운영 시간이 다를 수 있으므로 사전에 홈페이지나 안내문을 통해 정확한 정보를 </p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/review-001.html">상수 가라오케 예약, 2억 권리금의 환상? 내 아카이브 속 &amp;#39;진짜&amp;#39; 원가율 까발리기.</a>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/review-002.html">상수역 가라오케 주말 안주 가격 뻥튀기 방어 시스템 리포트</a>
+        <p class="post-item__summary">여어- 브로들! 주말 밤만 되면 기가 막히게 상수와 홍대 밤거리 위로 몰려드는 바가지 업소들의 추가 봉사료 및 주말 특수 과일 안주 강매 세그먼트 오류 때문에 멘탈이 와장창 깨진 경험 많지? 마치 </p>
+      </li>
+      </ul>
+    <nav class="pager">
+      <a class="pager__link" href="posts.html">1</a>
+      <a class="pager__link" href="posts-2.html">2</a>
+      <span class="pager__current">3</span>
+    </nav>
+    </main>
+  </div>
+</body>
+</html>

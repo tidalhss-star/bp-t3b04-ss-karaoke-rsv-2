@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>글 목록 (2/3) · t3b04-ss-karaoke-rsv-2</title>
+  <meta name="description" content="t3b04-ss-karaoke-rsv-2에 올라온 글 목록입니다.">
+  <link rel="canonical" href="https://sangsu-song-room.link-hub.org/posts-2.html">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <style>
+ :root {
+ --bg-color: #06050a;
+ --mesh-color: rgba(109, 40, 217, 0.12);
+ --neon-violet: #8b5cf6;
+ --neon-emerald: #10b981;
+ --text-color: #cbd5e1;
+ --title-color: #ffffff;
+ --card-bg: #0f0d19;
+ --border-color: #2b1845;
+ }
+ body {
+ background-color: var(--bg-color);
+ background-image: 
+ radial-gradient(var(--mesh-color) 20%, transparent 20%),
+ radial-gradient(var(--mesh-color) 20%, transparent 20%);
+ background-size: 30px 30px;
+ background-position: 0 0, 15px 15px;
+ color: var(--text-color);
+ font-family: 'Outfit', 'Inter', 'Segoe UI', sans-serif;
+ margin: 0;
+ padding: 0;
+ line-height: 1.8;
+ }
+ header {
+ border-bottom: 3px solid var(--neon-violet);
+ padding: 50px 20px;
+ text-align: center;
+ background: linear-gradient(180deg, #020204 0%, #0f0d19 100%);
+ box-shadow: 0 5px 25px rgba(139, 92, 246, 0.25);
+ position: relative;
+ }
+ header::after {
+ content: '';
+ position: absolute;
+ bottom: 0;
+ left: 0;
+ right: 0;
+ height: 2px;
+ background: linear-gradient(90deg, transparent, var(--neon-emerald), var(--neon-violet), transparent);
+ }
+ header h1 {
+ color: var(--title-color);
+ font-size: 2.8rem;
+ margin: 0;
+ text-shadow: 0 0 15px var(--neon-violet), 0 0 30px rgba(16, 185, 129, 0.4);
+ letter-spacing: 2px;
+ font-weight: 900;
+ text-transform: uppercase;
+ }
+ header p {
+ font-size: 1.1rem;
+ color: #c084fc;
+ margin: 15px 0 0 0;
+ letter-spacing: 4px;
+ font-weight: 600;
+ }
+ .container {
+ max-width: 950px;
+ margin: 40px auto;
+ padding: 0 20px;
+ }
+ .intro-box {
+ background-color: rgba(15, 13, 25, 0.95);
+ border: 2px solid var(--border-color);
+ border-radius: 8px;
+ padding: 30px;
+ margin-bottom: 40px;
+ box-shadow: 0 0 20px rgba(139, 92, 246, 0.15);
+ backdrop-filter: blur(10px);
+ }
+ .intro-box h2 {
+ color: var(--title-color);
+ margin-top: 0;
+ font-size: 1.7rem;
+ text-shadow: 0 0 8px var(--neon-violet);
+ border-bottom: 1px solid var(--border-color);
+ padding-bottom: 15px;
+ font-weight: 800;
+ }
+ .intro-box p {
+ color: var(--text-color);
+ }
+ .spec-table {
+ width: 100%;
+ border-collapse: collapse;
+ margin: 30px 0;
+ background-color: #050408;
+ }
+ .spec-table th, .spec-table td {
+ border: 1px solid var(--border-color);
+ padding: 14px;
+ text-align: left;
+ }
+ .spec-table th {
+ background-color: rgba(139, 92, 246, 0.2);
+ color: #34d399;
+ font-weight: 800;
+ }
+ .spec-table td {
+ color: #fff;
+ }
+ .post-list {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 25px;
+ margin-bottom: 40px;
+ }
+ @media(max-width: 768px) {
+ .post-list {
+ grid-template-columns: 1fr;
+ }
+ }
+ .post-card {
+ background-color: rgba(15, 13, 25, 0.98);
+ border: 1px solid var(--border-color);
+ border-radius: 8px;
+ padding: 25px;
+ transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+ position: relative;
+ overflow: hidden;
+ }
+ .post-card::before {
+ content: '';
+ position: absolute;
+ top: 0;
+ left: 0;
+ width: 3px;
+ height: 100%;
+ background: var(--neon-violet);
+ transform: scaleY(0);
+ transition: transform 0.3s ease;
+ }
+ .post-card:hover::before {
+ transform: scaleY(1);
+ }
+ .post-card:hover {
+ border-color: var(--neon-violet);
+ transform: translateY(-5px);
+ box-shadow: 0 10px 25px rgba(139, 92, 246, 0.2);
+ }
+ .post-card h3 {
+ margin-top: 0;
+ color: #fff;
+ font-size: 1.25rem;
+ }
+ .post-card h3 a {
+ color: #fff;
+ text-decoration: none;
+ transition: color 0.3s;
+ }
+ .post-card h3 a:hover {
+ color: var(--neon-violet);
+ text-shadow: 0 0 5px var(--neon-violet);
+ }
+ .post-card p {
+ font-size: 0.95rem;
+ color: #94a3b8;
+ }
+ .story-section {
+ background-color: rgba(15, 13, 25, 0.98);
+ border-left: 6px solid var(--neon-violet);
+ padding: 30px;
+ margin-bottom: 40px;
+ border-radius: 0 8px 8px 0;
+ border: 1px solid var(--border-color);
+ border-left: 6px solid var(--neon-violet);
+ box-shadow: 0 0 25px rgba(139, 92, 246, 0.1);
+ }
+ .story-section h2 {
+ color: #fff;
+ margin-top: 0;
+ font-size: 1.6rem;
+ text-shadow: 0 0 10px var(--neon-emerald);
+ font-weight: 800;
+ }
+ .story-section p {
+ color: var(--text-color);
+ }
+ .review-section {
+ margin-bottom: 40px;
+ }
+ .review-section h2 {
+ color: var(--neon-violet);
+ text-shadow: 0 0 8px var(--neon-violet);
+ border-bottom: 1px solid var(--border-color);
+ padding-bottom: 15px;
+ font-weight: 800;
+ }
+ .review-card {
+ background-color: rgba(15, 13, 25, 0.9);
+ border-radius: 6px;
+ padding: 25px;
+ margin-bottom: 20px;
+ border: 1px solid var(--border-color);
+ border-left: 4px solid var(--neon-emerald);
+ transition: all 0.3s;
+ }
+ .review-card:hover {
+ border-color: var(--neon-violet);
+ box-shadow: 0 5px 15px rgba(16, 185, 129, 0.1);
+ }
+ .review-card .meta {
+ font-size: 0.9rem;
+ color: #d8b4fe;
+ margin-bottom: 12px;
+ font-weight: 800;
+ letter-spacing: 1px;
+ }
+ .review-card p {
+ margin: 0;
+ color: #f1f5f9;
+ font-style: italic;
+ }
+ .cta-section {
+ background: linear-gradient(135deg, #0f0d19 0%, #8b5cf6 150%);
+ border-radius: 8px;
+ padding: 45px;
+ text-align: center;
+ box-shadow: 0 0 35px rgba(139, 92, 246, 0.25);
+ border: 2px solid var(--neon-violet);
+ position: relative;
+ overflow: hidden;
+ }
+ .cta-section h2 {
+ margin-top: 0;
+ color: #fff;
+ font-size: 2.2rem;
+ text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+ font-weight: 900;
+ }
+ .cta-section p {
+ color: #f1f5f9;
+ font-size: 1.15rem;
+ text-shadow: 0 1px 5px rgba(0,0,0,0.5);
+ }
+ .btn-call {
+ display: inline-block;
+ background-color: var(--bg-color);
+ color: var(--neon-violet);
+ border: 2px solid var(--neon-violet);
+ padding: 18px 40px;
+ font-size: 1.4rem;
+ font-weight: 900;
+ text-decoration: none;
+ border-radius: 6px;
+ margin-top: 25px;
+ transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+ box-shadow: 0 0 15px rgba(139, 92, 246, 0.4);
+ letter-spacing: 1px;
+ }
+ .btn-call:hover {
+ background-color: var(--neon-violet);
+ color: #fff;
+ box-shadow: 0 0 30px var(--neon-violet);
+ transform: scale(1.05);
+ }
+ footer {
+ text-align: center;
+ padding: 50px 20px;
+ border-top: 1px solid var(--border-color);
+ color: #64748b;
+ font-size: 0.9rem;
+ background-color: #030205;
+ }
+ </style>
+  <meta property="og:title" content="글 목록 (2/3) · t3b04-ss-karaoke-rsv-2">
+  <meta property="og:description" content="t3b04-ss-karaoke-rsv-2에 올라온 글 목록입니다.">
+  <meta property="og:url" content="https://sangsu-song-room.link-hub.org/posts-2.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+</head>
+<body>
+  <div class="container">
+    <header>
+ <h1>VIOLET_SS_KARAOKE_LOGGER</h1>
+ <p>Cyber Violet Mesh & Verified Real Price Console</p>
+</header>
+    <main>
+      <h1>글 목록</h1>
+      <p>전체 43개 · 2/3 페이지</p>
+      <ul class="post-list">
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260721-0135.html">상수 가라오케 예약 시 흔한 실수와 합정 셔츠룸 단골들이 뽑은 핫플 매거진</a>
+        <p class="post-item__summary">상수 가라오케 예약 과정에서 많은 사람들이 가장 빈번하게 실패하는 지점은 정보의 최신성 확인을 소홀히 한다는 점입니다. 온라인상에 떠도는 오래된 연락처나 유효하지 않은 서비스 안내를 그대로 믿고 진</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0243.html">상수 가라오케 예약 필수 체크와 상수 마사지 추천정보 활용법</a>
+        <p class="post-item__summary">어떤 장소를 방문하든 충족되어야 할 조건들이 있습니다. 청결한 시설, 친절한 접객, 그리고 합리적인 가격 정책은 기본이며, 상수 가라오케 예약 시에도 이러한 요소들은 예외가 아닙니다. 특히 여러 명</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0244.html">상수 가라오케 예약 전 고민과 망원 노래방 추천정보 비교</a>
+        <p class="post-item__summary">혹시 오늘 밤을 위한 장소를 고르면서 가격과 시설 사이에서 고민하고 계시지는 않습니까? 상수 가라오케 예약 버튼을 누르기 전, 과연 이곳이 우리의 모임 목적에 부합하는지 다시 한번 생각해보게 됩니다</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0245.html">상수 가라오케 예약 절차와 홍대 노래방 추천정보 비교</a>
+        <p class="post-item__summary">상수 가라오케 예약 과정을 효율적으로 처리하려면 사전에 방문 목적을 명확히 하고 단계별로 준비하는 과정이 필요합니다. 먼저 자신의 예산과 선호하는 분위기를 정리한 뒤, 온라인상에 공개된 다양한 합정</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0246.html">상수 가라오케 예약 비교와 공덕 셔츠룸 추천정보</a>
+        <p class="post-item__summary">상수 가라오케 예약 방식과 유사한 서비스를 찾는 분들은 선택지에 대해 깊은 고민을 하게 됩니다. 특히 공덕 지역의 시설을 비교할 때는 서비스의 구성과 환경적 요소를 정밀하게 대조해야 합니다. 정형화</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0247.html">상수 가라오케 예약 절차와 연남 유흥 추천정보</a>
+        <p class="post-item__summary">상수 가라오케 예약 과정에서 많은 이들이 실패하는 지점은 준비 단계에서의 정보 부족입니다. 보통 방문 직전에 급하게 일정을 잡으려다 보니 검증되지 않은 매장을 선택하는 오류를 범하게 됩니다. 예약을</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0248.html">상수 가라오케 예약 체크리스트와 마곡 가라오케 추천정보</a>
+        <p class="post-item__summary">상수 가라오케 예약 전 반드시 확인해야 할 항목들을 리스트로 정리하면 혼란을 방지할 수 있습니다. 첫 번째는 매장의 위치가 대중교통 이용에 편리한지, 혹은 자차 방문 시 주차 공간이 충분한지 따져보</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0249.html">상수 가라오케 예약 및 마곡 유흥 추천정보 확인하는 방법</a>
+        <p class="post-item__summary">오랜만에 만난 지인들과 저녁 식사를 마친 뒤 마땅한 장소를 찾지 못해 당황하는 경우가 종종 발생합니다. 특히 상수 가라오케 예약 과정을 제대로 숙지하지 못하면 낯선 지역에서 불필요한 시간을 소비하기</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0250.html">상수 가라오케 예약 후 확인하는 합정 노래방 추천정보</a>
+        <p class="post-item__summary">흔히 노래방은 아무 때나 찾아가도 자리가 있을 것이라 오해하기 쉽지만, 이는 큰 착각입니다. 상수 가라오케 예약 절차와 마찬가지로 인기 있는 합정 지역의 시설들은 주말 저녁이면 금세 만석이 되는 경</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0251.html">상수 가라오케 예약 시 고민할 연남 클럽 추천정보</a>
+        <p class="post-item__summary">충족해야 할 조건이 많은 공간을 찾을 때 가장 먼저 고려해야 할 요소는 방문 인원의 성향입니다. 상수 가라오케 예약 단계와는 달리 클럽은 현장의 분위기와 음악 장르, 그리고 주류의 구성이 조화를 이</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0252.html">상수 가라오케 예약과 비교하는 합정 셔츠룸 추천정보</a>
+        <p class="post-item__summary">당신은 정말 믿을 수 있는 업체를 찾고 계신가요? 상수 가라오케 예약 경험이 있더라도 셔츠룸과 같은 특수 업종은 서비스 제공 방식이 전혀 다르기에 주의가 필요합니다. 처음 이용하는 곳이라면 과장된 </p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/gemini-coverage-20260722-0253.html">상수 가라오케 예약 및 공덕 가라오케 추천정보 활용법</a>
+        <p class="post-item__summary">상수 가라오케 예약 과정은 복잡해 보이지만 체계적인 절차를 따르면 매우 효율적입니다. 먼저 방문할 인원수와 예상 시간을 미리 확정하는 것이 첫 번째 단계입니다. 그다음에는 신뢰할 수 있는 플랫폼을 </p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/guide-002-gi6poc.html">가라오케 해결 방법 총정리</a>
+        <p class="post-item__summary">아, 진짜.. 상수 가라오케 예약에 대한 다양한 업소들의 폐업 원인과 살아남은 업소들의 차별화 전략을 깊게 알아보자. 이 글에서는 단골 손님의 시점에서 사장 몰래 메뉴별 원가 계산해서 블로그에 올리</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/guide-003.html">AT&amp;T 벨 연구소 스타일의 가라오케 에코 최적 조율법</a>
+        <p class="post-item__summary">여어- 기밀 음향 통신 요원 브로들! 노래방이나 가라오케 룸에 들어갔을 때, 앰프 앞면의 수많은 볼륨 다이얼들을 대충 감각으로 돌리다가 삐이- 하고 귀청을 때리는 하울링(Howling) 소음 오작동</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/guide-004.html">데니스 리치 UNIX Epoch 32비트 시간 오버플로우의 음향학적 분석</a>
+        <p class="post-item__summary">여어- 백엔드 아키텍처 브로들! 컴퓨터 시간의 기원이자 핵심 카운팅 장치인 유닉스 시간(UNIX Epoch Time)이 signed 32비트 부호 있는 정수 스펙 한계를 만나 비정상적인 음수 최솟값</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/juice-1.html">상수 가라오케 예약 정보</a>
+        <p class="post-item__summary">상수 지역에서 가라오케를 찾고 계신 분들을 위해 기본적인 예약 안내를 마련했습니다. 가라오케는 여러 사람들이 함께 즐길 수 있는 오락 공간으로, 음향 시스템과 노래방 기계가 갖춰진 시설을 의미합니다</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/juice-2.html">상수 가라오케 예약 정보</a>
+        <p class="post-item__summary">지역 내 노래방을 방문하려면 사전에 예약 절차를 확인하는 것이 필요합니다. 상수 가라오케 예약은 일반적으로 전화나 온라인 시스템을 통해 진행되며, 이용 시간대와 인원 수에 따라 가능한 시간이 다를 </p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/normal-1.html">상수 가라오케 예약 정보 안내</a>
+        <p class="post-item__summary">상수 지역의 가라오케 예약은 개인의 취향과 상황에 따라 다양한 선택지가 존재합니다. 예약을 결정할 때는 실내 환경, 음향 시스템, 그리고 이용 요금 체계 등을 종합적으로 고려하는 것이 일반적입니다.</p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/normal-2.html">상수 가라오케 예약과 유흥 이용 주의사항</a>
+        <p class="post-item__summary">상수 지역에서는 가라오케를 비롯하여 다양한 유흥 시설이 존재하며, 이에 대한 예약 방법을 알아보는 사용자들이 많습니다. 가라오케는 주로 친구나 동료와의 모임, 축하 자리 등 여러 상황에서 선호되는 </p>
+      </li>
+      <li class="post-item">
+        <a class="post-item__link" href="posts/normal-3.html">상수 가라오케 예약 정보 안내</a>
+        <p class="post-item__summary">상수 지역에서 가라오케 예약을 고려 중이라면, 먼저 각 업소의 기본 운영 방식을 파악하는 것이 중요합니다. 가라오케 실내는 일반적인 노래방과 달리 별도의 공간에서 노래를 즐길 수 있는 형태로 운영되</p>
+      </li>
+      </ul>
+    <nav class="pager">
+      <a class="pager__link" href="posts.html">1</a>
+      <span class="pager__current">2</span>
+      <a class="pager__link" href="posts-3.html">3</a>
+    </nav>
+    </main>
+  </div>
+</body>
+</html>
